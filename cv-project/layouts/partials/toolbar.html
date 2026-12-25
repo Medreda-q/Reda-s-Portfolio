@@ -224,6 +224,9 @@
   document.addEventListener("keydown", function(e) {
     if (e.key === "Escape") {
       closeDownloadModal();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p") {
+      e.preventDefault();
+      openDownloadModal();
     }
   });
 
@@ -273,7 +276,7 @@
       </button>
     </div>
     
-    <p class="download-modal-subtitle">Choose language &amp; file format</p>
+    <p class="download-modal-subtitle">Choose language</p>
 
     <!-- Language Selection -->
     <div class="download-modal-field">
@@ -290,21 +293,6 @@
         <button type="button" onclick="setModalLang('es')" id="modal-lang-es" class="modal-opt-btn">
           <span>🇪🇸</span>
           <span>Español</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Format Selection -->
-    <div class="download-modal-field">
-      <label class="download-modal-label">Format</label>
-      <div class="download-modal-options">
-        <button type="button" onclick="setModalFormat('pdf')" id="modal-format-pdf" class="modal-opt-btn">
-          <i class="fa-solid fa-file-pdf" style="color: #e74c3c;"></i>
-          <span>PDF (Recommended)</span>
-        </button>
-        <button type="button" onclick="setModalFormat('docx')" id="modal-format-docx" class="modal-opt-btn">
-          <i class="fa-solid fa-file-word" style="color: #2980b9;"></i>
-          <span>Word (.docx)</span>
         </button>
       </div>
     </div>
@@ -370,31 +358,27 @@
 <script>
   const cvCurrentLang = "{{ .Site.Language.Lang }}";
   let modalLang = ["en", "fr", "es"].includes(cvCurrentLang) ? cvCurrentLang : "en";
-  let modalFormat = "pdf";
 
   const cvBasePath = "{{ "assets/cv/" | relURL }}";
 
   const cvFiles = {
     en: {
       pdf: cvBasePath + "CV_MohamedReda_Qiyaoui_en.pdf",
-      docx: cvBasePath + "CV_MohamedReda_Qiyaoui_en.docx",
       label: "English"
     },
     fr: {
       pdf: cvBasePath + "CV_MohamedReda_Qiyaoui_fr.pdf",
-      docx: cvBasePath + "CV_MohamedReda_Qiyaoui_fr.docx",
       label: "Français"
     },
     es: {
       pdf: cvBasePath + "CV_MohamedReda_Qiyaoui_es.pdf",
-      docx: cvBasePath + "CV_MohamedReda_Qiyaoui_es.docx",
       label: "Español"
     }
   };
 
   function updateDownloadModal() {
     const fileInfo = cvFiles[modalLang] || cvFiles.en;
-    const filePath = fileInfo[modalFormat];
+    const filePath = fileInfo.pdf;
     const fileName = filePath.substring(filePath.lastIndexOf("/") + 1);
 
     const downloadBtn = document.getElementById("modal-download-btn");
@@ -408,33 +392,17 @@
 
     if (previewBtn) {
       previewBtn.href = filePath;
-      // Word documents cannot be natively previewed in browser tab
-      if (modalFormat === "docx") {
-        previewBtn.style.display = "none";
-      } else {
-        previewBtn.style.display = "inline-flex";
-      }
+      previewBtn.style.display = "inline-flex";
     }
 
     if (downloadText) {
-      downloadText.textContent = `Download CV (${modalLang.toUpperCase()} · ${modalFormat.toUpperCase()})`;
+      downloadText.textContent = `Download CV (${modalLang.toUpperCase()})`;
     }
 
     ["en", "fr", "es"].forEach(l => {
       const el = document.getElementById(`modal-lang-${l}`);
       if (el) {
         if (l === modalLang) {
-          el.classList.add("active");
-        } else {
-          el.classList.remove("active");
-        }
-      }
-    });
-
-    ["pdf", "docx"].forEach(f => {
-      const el = document.getElementById(`modal-format-${f}`);
-      if (el) {
-        if (f === modalFormat) {
           el.classList.add("active");
         } else {
           el.classList.remove("active");
@@ -448,14 +416,8 @@
     updateDownloadModal();
   }
 
-  function setModalFormat(format) {
-    modalFormat = format;
-    updateDownloadModal();
-  }
-
   function openDownloadModal() {
     modalLang = ["en", "fr", "es"].includes(cvCurrentLang) ? cvCurrentLang : "en";
-    modalFormat = "pdf";
     updateDownloadModal();
     const modal = document.getElementById("download-modal");
     if (modal) {
@@ -479,150 +441,5 @@
         localStorage.setItem("lang", lang);
       } catch(e) {}
     });
-  });
-
-  // =============================================
-  // Auto PDF Export (html2pdf.js) on Ctrl+P / Cmd+P
-  // Captures the exact live WebCV design (Light or Dark)
-  // =============================================
-  let isExportingPdf = false;
-
-  function showPdfToast(message) {
-    let toast = document.getElementById("pdf-export-toast");
-    if (!toast) {
-      toast = document.createElement("div");
-      toast.id = "pdf-export-toast";
-      toast.style.cssText = [
-        "position: fixed",
-        "bottom: 20px",
-        "right: 20px",
-        "z-index: 100000",
-        "padding: 10px 16px",
-        "border-radius: 8px",
-        "background: var(--headerBgColor)",
-        "color: var(--headerTextColor)",
-        "font-size: 13px",
-        "font-weight: 600",
-        "box-shadow: 0 6px 20px rgba(0,0,0,0.35)",
-        "display: flex",
-        "align-items: center",
-        "gap: 8px",
-        "transition: opacity 0.25s ease"
-      ].join(";");
-      document.body.appendChild(toast);
-    }
-    toast.textContent = message;
-    toast.style.opacity = "1";
-    toast.style.display = "flex";
-    return toast;
-  }
-
-  function hidePdfToast(delay) {
-    const toast = document.getElementById("pdf-export-toast");
-    if (!toast) return;
-    setTimeout(function() {
-      toast.style.opacity = "0";
-      setTimeout(function() { toast.style.display = "none"; }, 250);
-    }, delay || 1500);
-  }
-
-  function loadHtml2Pdf() {
-    if (window.html2pdf) return Promise.resolve();
-    return new Promise(function(resolve, reject) {
-      const script = document.createElement("script");
-      script.src = "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js";
-      script.crossOrigin = "anonymous";
-      script.referrerPolicy = "no-referrer";
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.appendChild(script);
-    });
-  }
-
-  async function exportCvToPdf() {
-    if (isExportingPdf) return;
-    const cvEl = document.querySelector(".cv");
-    if (!cvEl) {
-      window.print();
-      return;
-    }
-
-    isExportingPdf = true;
-    showPdfToast("Generating PDF...");
-
-    // Hide action buttons inside the CV while capturing
-    const hiddenEls = cvEl.querySelectorAll(
-      ".cv-download-btn, .cv-repo-btn, .cv-cert-actions, .cv-projects-item-actions"
-    );
-    const prevDisplays = [];
-    hiddenEls.forEach(function(el) {
-      prevDisplays.push(el.style.display);
-      el.style.display = "none";
-    });
-
-    // Save & temporarily remove shadow/animation for clean edges
-    const prevShadow = cvEl.style.boxShadow;
-    const prevAnim = cvEl.style.animation;
-    const prevMaxWidth = cvEl.style.maxWidth;
-    const prevWidth = cvEl.style.width;
-    cvEl.style.boxShadow = "none";
-    cvEl.style.animation = "none";
-    cvEl.style.maxWidth = "none";
-    cvEl.style.width = "800px";
-
-    try {
-      await loadHtml2Pdf();
-
-      const isDark = document.documentElement.classList.contains("dark");
-      const bgColor = getComputedStyle(document.documentElement)
-        .getPropertyValue("--bodyBgColor").trim() || (isDark ? "#1b1b1b" : "#ffffff");
-      const lang = ["en", "fr", "es"].includes(cvCurrentLang) ? cvCurrentLang : "en";
-      const themeTag = isDark ? "Dark" : "Light";
-
-      // Capture the CV at 800px wide and calculate proportional PDF height
-      // so the ENTIRE design renders seamlessly with zero broken page cuts
-      const opt = {
-        margin: 0,
-        filename: "CV_MohamedReda_Qiyaoui_" + lang.toUpperCase() + "_" + themeTag + ".pdf",
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: bgColor,
-          windowWidth: 800,
-          scrollY: 0
-        },
-        jsPDF: {
-          unit: "px",
-          format: [800, cvEl.scrollHeight],
-          orientation: "portrait",
-          hotfixes: ["px_scaling"]
-        }
-      };
-
-      await window.html2pdf().set(opt).from(cvEl).save();
-      showPdfToast("PDF downloaded!");
-      hidePdfToast(1800);
-    } catch (err) {
-      console.error("html2pdf export failed, falling back to browser print:", err);
-      hidePdfToast(0);
-      window.print();
-    } finally {
-      cvEl.style.boxShadow = prevShadow;
-      cvEl.style.animation = prevAnim;
-      cvEl.style.maxWidth = prevMaxWidth;
-      cvEl.style.width = prevWidth;
-      hiddenEls.forEach(function(el, i) {
-        el.style.display = prevDisplays[i];
-      });
-      isExportingPdf = false;
-    }
-  }
-
-  document.addEventListener("keydown", function(e) {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "p") {
-      e.preventDefault();
-      exportCvToPdf();
-    }
   });
 </script>

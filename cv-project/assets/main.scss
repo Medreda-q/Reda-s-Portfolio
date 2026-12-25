@@ -462,38 +462,25 @@ button {
 
 @media print {
   @page {
-    size: A4 portrait;
-    margin: 10mm 0 10mm 0;
+    margin: 0;
   }
-  @page :first {
-    margin-top: 0;
-  }
-
-  *,
-  *::before,
-  *::after {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  /* One continuous two-column background across every printed sheet:
-     left 32% = sidebar colour, right 68% = body colour. */
+  /* One background for the whole sheet: the left 33% takes the sidebar colour
+     and the rest takes the page colour. The root background is painted again
+     on every printed page, so the stripe stays full height on all pages. */
   html {
     background: linear-gradient(
       to right,
       var(--sidebarBgColor) 0,
-      var(--sidebarBgColor) 32%,
-      var(--bodyBgColor) 32%,
+      var(--sidebarBgColor) 33.333%,
+      var(--bodyBgColor) 33.333%,
       var(--bodyBgColor) 100%
-    ) !important;
-    font-size: 12px;
+    );
   }
   body {
-    margin: 0 !important;
-    padding: 0 !important;
-    font-size: 9.2px;
-    line-height: 1.38;
-    background: transparent !important;
+    margin: 0;
+    background: transparent;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   body::before,
   .cv::before,
@@ -501,247 +488,36 @@ button {
     content: none;
     display: none;
   }
-  .toolbar,
-  .download-modal-overlay,
-  .desktop-hide {
+  .toolbar {
     display: none !important;
   }
-  .mobile-hide {
-    display: block !important;
-  }
-
   .cv {
-    box-shadow: none !important;
+    box-shadow: none;
     min-height: 0;
-    max-width: 100% !important;
-    width: 100% !important;
-    margin: 0 !important;
-    animation: none !important;
-    background-color: transparent !important;
-
-    header {
-      padding: 12px 24px 11px 24px !important;
-      background-color: var(--headerBgColor) !important;
-      color: var(--headerTextColor) !important;
-
-      h1 {
-        margin: 0 0 3px 0;
-        font-size: 20px;
-        letter-spacing: 0.4px;
-      }
-
-      p {
-        margin: 0;
-        font-size: 9.8px;
-        line-height: 1.35;
-      }
-    }
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    animation: none;
+    background-color: transparent;
   }
-
-  /* Float layout keeps both columns flowing naturally across multiple pages
-     without Chromium flex/grid pagination bugs. */
+  /* Two columns over several pages: a flex row breaks badly in print, so the
+     sidebar floats and the sections keep a matching left margin. Both flow
+     from page to page and stay aligned. */
   .cv-body {
-    display: block !important;
+    display: block;
   }
   .cv-sidebar {
     float: left;
-    width: 32%;
+    width: 33.333%;
     box-sizing: border-box;
-    padding: 10px 14px 12px 16px !important;
-    background-color: transparent !important;
+    background-color: transparent;
   }
   .cv-sections {
-    margin-left: 32%;
+    margin-left: 33.333%;
     width: auto;
     box-sizing: border-box;
-    padding: 10px 22px 12px 20px !important;
-    background-color: transparent !important;
-
-    h2 {
-      font-size: 12px;
-      margin: 10px 0 6px 0;
-      padding-bottom: 2px;
-      border-bottom: 1px solid var(--bodyTextColor);
-    }
-    > :first-child h2 {
-      margin-top: 2px;
-    }
+    background-color: transparent;
   }
-
-  .cv-sidebar-heading {
-    font-size: 11px;
-    margin-top: 10px;
-    margin-bottom: 4px;
-    padding-bottom: 2px;
-  }
-  .cv-about {
-    margin-bottom: 8px;
-    .cv-sidebar-heading {
-      margin-top: 2px;
-    }
-    p {
-      margin: 3px 0 0 0;
-      line-height: 1.4;
-    }
-  }
-
-  .cv-contact {
-    margin-bottom: 8px;
-    .cv-contact-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 4px;
-      white-space: normal !important;
-      overflow: visible !important;
-      text-overflow: clip !important;
-      word-break: break-word;
-      margin-bottom: 2.5px;
-      line-height: 1.3;
-
-      i {
-        width: 14px;
-        flex-shrink: 0;
-        font-size: 1em;
-        margin-top: 1px;
-      }
-      a {
-        word-break: break-all;
-      }
-    }
-    .cv-qr-code-light,
-    .cv-qr-code-dark {
-      max-width: 92px !important;
-      margin: 6px auto 2px auto !important;
-    }
-  }
-
-  .cv-skills-section {
-    .cv-skills-section-title {
-      margin: 5px 0 2px 0;
-      font-size: 9px;
-      font-weight: bold;
-    }
-  }
-  .cv-skills-entry {
-    margin-bottom: 1.5px;
-    line-height: 1.25;
-    .cv-skills-entry--name {
-      font-size: 8.6px;
-    }
-    .cv-skills-entry--rating {
-      font-size: 7.4px;
-      margin-left: 4px;
-    }
-  }
-
-  .cv-languages-body {
-    margin-top: 3px !important;
-    .cv-skills-entry {
-      margin-bottom: 2.5px !important;
-    }
-  }
-
-  .cv-opensource,
-  .cv-misc {
-    ul {
-      padding-left: 14px;
-      margin: 3px 0 0 0;
-    }
-    li {
-      margin-bottom: 3px;
-      line-height: 1.32;
-      font-size: 8.5px;
-    }
-    p {
-      margin: 2px 0;
-      font-size: 8.5px;
-    }
-  }
-
-  .cv-education-item,
-  .cv-jobs-item {
-    margin-bottom: 7px;
-
-    .cv-education-item--name,
-    .cv-jobs-item--name {
-      font-size: 10.6px;
-      margin-top: 1px;
-    }
-    .cv-education-item--info {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2px 12px;
-      font-size: 8.6px;
-      margin-top: 1px;
-    }
-    .cv-education-item--description,
-    .cv-jobs-item--description {
-      margin-top: 2px;
-      font-size: 8.8px;
-      line-height: 1.35;
-    }
-  }
-
-  .cv-cert-item {
-    margin-bottom: 7px;
-
-    .cv-cert-name {
-      font-size: 10.5px;
-      margin-bottom: 1.5px;
-    }
-    .cv-cert-meta {
-      font-size: 8.6px;
-      margin-bottom: 2px;
-      gap: 10px;
-    }
-    .cv-cert-description {
-      font-size: 8.7px;
-      margin-bottom: 2px;
-      line-height: 1.34;
-    }
-    .cv-cert-details {
-      font-size: 8.4px;
-      margin-bottom: 1px;
-      p {
-        margin: 0 0 1px 0;
-      }
-    }
-  }
-
-  .cv-projects-item {
-    margin-bottom: 7px;
-
-    .cv-projects-item-header {
-      display: block;
-      .cv-projects-item--name {
-        font-size: 10.5px;
-      }
-    }
-    .cv-projects-item-description {
-      font-size: 8.7px;
-      line-height: 1.34;
-      p {
-        margin: 2px 0;
-      }
-      ul {
-        margin: 2px 0;
-        padding-left: 15px;
-      }
-      li {
-        margin-bottom: 1.5px;
-      }
-    }
-    .cv-projects-item-skills {
-      margin-top: 2px;
-      font-size: 8px;
-    }
-  }
-
-  .cv-projects > p {
-    margin: 4px 0 0 0;
-    font-size: 8.5px;
-  }
-
   h2,
   h3 {
     page-break-after: avoid;
@@ -762,10 +538,7 @@ button {
   .cv-jobs-item,
   .cv-projects-item,
   .cv-extracurriculars-item,
-  .cv-skills-section,
-  .cv-languages,
-  .cv-opensource,
-  .cv-misc {
+  .cv-skills-section {
     page-break-inside: avoid;
     break-inside: avoid;
   }
