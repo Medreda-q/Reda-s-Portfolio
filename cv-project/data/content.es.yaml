@@ -1,127 +1,189 @@
 name: Mohamed Reda Qiyaoui
-tagline: Estudiante de 1.er año de DUT en Ciberseguridad y entusiasta del pentesting | en búsqueda de prácticas
+tagline: Estudiante de 2.º año de DUT en Ciberseguridad & Auditoría SI | Seguridad de Redes, Detección de Intrusiones & Pentesting | en búsqueda de prácticas de fin de estudios (PFE)
 
 sidebar:
-  about: "Estudiante de 1.º año de DUT Ciberseguridad & Auditoría en la EST Tetuán. Centrado en la detección de amenazas, la defensa de redes y el hacking ético. Competidor CTF activo. En búsqueda de una práctica de iniciación en 2026."
+  about: "Estudiante de 2.º año de DUT Ciberseguridad & Auditoría SI en la EST Tetuán (2025 – 2027), en búsqueda de unas prácticas de fin de estudios (PFE). Asignaturas y laboratorios centrados en seguridad de redes, detección de intrusiones (IDS/IPS, SIEM) y pruebas de penetración. Responsable de RR. HH. y de la célula CTF/Labs del club CyberStorm."
   contact:
-    email: mohamedreda.labwork@gmail.com
+    email: mohamedreda.qiyaoui@etu.uae.ac.ma
     whatsapp: "+212 723489469"
-    phone: "+212 628622254"
-    location: "Al'Amine, Fnideq-Mdiq, Morocco"
+    phone: "+212 723489469"
+    location: "Tetuán, Marruecos"
     github: Medreda-q
     linkedin: mohamed-reda-qiyaoui
   skills:
     - title: Ciberseguridad
       entry:
-        - name: Seguridad de Redes
+        - name: Seguridad de Redes, IDS/IPS & Cortafuegos
+          rating: 5
+        - name: SIEM & Detección (Wazuh, Graylog, Suricata, Snort)
           rating: 5
         - name: Pruebas de Penetración
           rating: 4
-    - title: Programación
+        - name: AppSec & DevSecOps
+          rating: 4
+        - name: Auditoría SI & GRC
+          rating: 4
+        - name: Criptografía & Seguridad Web
+          rating: 4
+    - title: SIEM & Detección
       entry:
-        - name: Python
+        - name: Wazuh 4.14.4 & Graylog
           rating: 5
+        - name: Suricata (Emerging Threats) & Snort
+          rating: 4
+        - name: Sysmon, NXLog, journald, FIM & Syscollector
+          rating: 4
+        - name: Análisis de logs (grep, awk, tail, regex)
+          rating: 4
+    - title: Herramientas de Pentest
+      entry:
+        - name: Nmap, Burp Suite & Metasploit
+          rating: 5
+        - name: Greenbone/OpenVAS, Nuclei & MITRE Caldera
+          rating: 4
+        - name: OWASP ZAP, Nikto, Hydra, Gobuster & SQLMap
+          rating: 4
+        - name: hping3 & smbclient
+          rating: 4
+        - name: AWS (SSRF, IMDSv2, aws-cli) & inyección de prompt en LLM
+          rating: 4
+    - title: AppSec & DevSecOps
+      entry:
+        - name: Semgrep, Bandit, Gitleaks & Trivy
+          rating: 4
+        - name: Pytest
+          rating: 4
+        - name: OWASP Top 10 (2025), ASVS & WSTG
+          rating: 4
+        - name: Endurecimiento de Docker & seguridad CI de GitHub Actions
+          rating: 4
+        - name: FastAPI
+          rating: 4
+    - title: Redes & Sistemas
+      entry:
+        - name: Linux (Kali, Ubuntu, Debian)
+          rating: 5
+        - name: Windows Server (AD DS, DHCP, DNS, IPv6, almacenamiento, archivos/impresión)
+          rating: 4
+        - name: pfSense, iptables, VLAN & ACL
+          rating: 4
+        - name: Cisco Packet Tracer
+          rating: 4
+        - name: VMware & Docker / Docker Compose
+          rating: 4
+    - title: Programación & Datos
+      entry:
+        - name: Python (POO, Scikit-Learn, Isolation Forest, Scapy)
+          rating: 5
+        - name: Bash
+          rating: 4
         - name: C
-          rating: 5
-    - title: Herramientas & Sistemas
-      entry:
-        - name: Linux / Kali Linux
-          rating: 5
-        - name: Git / GitHub
+          rating: 4
+        - name: SQL
+          rating: 4
+        - name: HTML
           rating: 3
-        - name: Virtualización
+        - name: LaTeX (XeLaTeX)
+          rating: 4
+        - name: Excel (fórmulas, gráficos, VBA)
+          rating: 4
+        - name: Streamlit
+          rating: 4
+    - title: Herramientas & Auditoría
+      entry:
+        - name: GitHub, cron & curl
+          rating: 4
+        - name: Wireshark / TShark
+          rating: 4
+        - name: OpenSSL & testssl.sh
+          rating: 4
+        - name: Apache HTTPS/TLS & 2FA
+          rating: 4
+        - name: Nessus 10 & OpenSCAP
+          rating: 4
+        - name: Evaluación de riesgos, rejillas de auditoría & muestreo, registros de evidencias, validación de alertas & repruebas
+          rating: 4
+    - title: Marcos de referencia
+      entry:
+        - name: MITRE ATT&CK
+          rating: 4
+        - name: OWASP
+          rating: 4
+        - name: ISO 27001
+          rating: 4
+        - name: COBIT
           rating: 4
     - title: Idiomas
       entry:
         - name: Árabe
           value: Nativo
-        - name: Inglés
-          value: Avanzado
         - name: Francés
-          value: Avanzado
+          value: Fluido
+        - name: Inglés
+          value: Fluido
   opensource:
     title: ""
     contributions:
       - name: "ENSI 2K26 CTF (Cyberspace x ENSI) — 11 Flags resueltos (Mayo 2026)"
       - name: "NorthSec 2026 — 6 Flags resueltos (Abril 2026)"
       - name: "Morocco-Spain Cybersecurity Forum AI CTF 2026 — 5 Flags resueltos (Equipo ANARCHOTECH) (Mayo 2026)"
-  misc: []
+  misc:
+    - name: "Responsable de RR. HH. & de la célula CTF/Labs — Club CyberStorm: publico posts «CTF Explainer» e imparto cursos CTF para los miembros"
 
 sections:
   education:
-    - name: "Bachillerato en Ciencias Físicas"
-      location: "Opción francesa, Mención Sobresaliente"
+    - name: "Bachillerato en Ciencias Físicas (Opción francesa)"
+      location: "ABDELKRIM EL KHATTABI, Jenifra — Mención Sobresaliente"
       date: "2024/2025"
-    - name: "DUT en Ciberseguridad y Auditoría de Sistemas de Información"
+    - name: "DUT en Ciberseguridad y Auditoría de Sistemas de Información (CASI)"
       location: "[École Supérieure de Technologie de Tétouan (ESTT)](https://est.uae.ma/)"
-      date: "Octubre 2025 – Presente"
-      description: "Seguridad de Redes · Criptografía Aplicada · Administración de Windows Server · IDS/IPS · Programación en Python & C · Seguridad de Bases de Datos · TCP/IP & OSI · Arquitectura de Computadores"
+      date: "2025 – 2027"
+      description: "Seguridad de Redes (TCP/IP, IDS/IPS, cortafuegos, VPN) · Criptografía Aplicada · Pruebas de Penetración · Seguridad de Aplicaciones Web (OWASP) · SOC & Análisis de Logs · Auditoría SI (ISO 27001, COBIT) · Windows Server · Python & C · SQL"
   certifications:
+    - name: "Ethical Hacker"
+      issuer: "Cisco Networking Academy"
+      date: "Noviembre 2026"
+      skills: "Hacking Ético · Vectores de Ataque · Seguridad de Redes · Reconocimiento"
+      description: "Cubre el proceso de hacking ético desde el reconocimiento hasta la post-explotación: huella, escaneo de red y de hosts, ataques web y de sistema, y cómo los defensores los detectan y mitigan."
     - name: "Getting Started with Cisco Packet Tracer"
       issuer: "Cisco Networking Academy"
+      date: "Mayo 2026"
       credential_id: "d4d416ad-0662-42a4-844a-ba06a100ea49"
       link: "/assets/certificats/Cisco_Packet_Tracer.pdf"
       skills: "Seguridad de Redes · TCP/IP · Análisis de Paquetes · Topología de Red · Configuración de Dispositivos"
       description: "Aprendizaje de simulación y configuración de topologías de red con Cisco Packet Tracer. Cobertura de conceptos fundamentales de redes: enrutamiento, conmutación y configuración de dispositivos. Desarrollo de habilidades prácticas en la visualización y resolución de problemas de infraestructuras de red."
-    - name: "Introduction to Cybersecurity"
-      issuer: "Cisco Networking Academy"
-      credential_id: "5ec54f80-adb5-4d42-9ad8-3cdc94648e6e"
-      link: "/assets/certificats/Introduction_to_Cybersecurity.pdf"
-      verify_link: "https://www.credly.com/badges/32c48def-a804-4207-a372-1865c99e364b/linked_in_profile"
-      skills: "Principios de Seguridad · Vectores de Ataque · Concienciación sobre Malware · Protección de Datos"
-      description: "Adquisición de conocimientos fundamentales sobre amenazas de ciberseguridad, vectores de ataque y estrategias de defensa. Exploración de temas como malware, ingeniería social, vulnerabilidades de red y protección de datos. Concienciación sobre cómo las organizaciones protegen sus activos digitales y responden a incidentes."
     - name: "NDG Linux Unhatched"
       issuer: "Cisco Networking Academy"
+      date: "Abril 2026"
       credential_id: "253dc9e7-6545-4f6e-8149-0aaff7b2cf2c"
       link: "/assets/certificats/Linux_Unhatched.pdf"
       verify_link: "https://www.credly.com/badges/b65cad8d-9cf8-49bd-b781-cc9083a3ca03/linked_in_profile"
       skills: "Navegación del Sistema · Gestión de Permisos · Gestión de Procesos · Scripts de Shell"
       description: "Adquisición de habilidades esenciales en línea de comandos Linux: navegación del sistema de archivos, permisos y gestión de procesos. Aprendizaje de comandos shell utilizados diariamente en ciberseguridad y administración de sistemas. Construcción de una base práctica para trabajar en entornos Linux como Kali y Ubuntu Server."
+    - name: "Introduction to Cybersecurity"
+      issuer: "Cisco Networking Academy"
+      date: "Abril 2026"
+      credential_id: "5ec54f80-adb5-4d42-9ad8-3cdc94648e6e"
+      link: "/assets/certificats/Introduction_to_Cybersecurity.pdf"
+      verify_link: "https://www.credly.com/badges/32c48def-a804-4207-a372-1865c99e364b/linked_in_profile"
+      skills: "Principios de Seguridad · Vectores de Ataque · Concienciación sobre Malware · Protección de Datos"
+      description: "Adquisición de conocimientos fundamentales sobre amenazas de ciberseguridad, vectores de ataque y estrategias de defensa. Exploración de temas como malware, ingeniería social, vulnerabilidades de red y protección de datos. Concienciación sobre cómo las organizaciones protegen sus activos digitales y responden a incidentes."
   jobs: []
   projects:
-    - name: NetScan — NIDS y Detección de Anomalías con Machine Learning
-      date: "Julio 2026"
-      link: "https://github.com/Medreda-q/NetScan"
+    - name: Prueba de Penetración AppSec & DevSecOps — Tanger Med Live Radar
+      date: "2026"
       techstack:
-        icon: "fa-solid fa-brain"
-        name: "Machine Learning / NIDS"
-      skills: "Machine Learning no supervisado · Isolation Forest · NIDS · Análisis Forense PCAP · Escaneos Furtivos Nmap · SYN Flood / DDoS · Scapy · Streamlit · Threat Intelligence"
+        icon: "fa-solid fa-code"
+        name: "AppSec / DevSecOps"
+      skills: "OWASP WSTG · OWASP Top 10 (2025) · ASVS · Semgrep · Bandit · Gitleaks · Trivy · Pytest · Docker Compose"
       description: |-
-        - Diseño de un NIDS con aprendizaje no supervisado combinando inspección microscópica de paquetes y análisis de comportamiento macroscópico en ventanas deslizantes de 5 segundos mediante Isolation Forest.
-        - Eliminación del punto ciego de las firmas estáticas, interceptando escaneos sigilosos de reconocimiento (Nmap TCP SYN `-sS`) y ataques de denegación de servicio (SYN Flood / DDoS) sin reglas predefinidas.
-        - Implementación de doble interfaz: orquestador CLI para Kali Linux y panel de control SOC interactivo trilingüe (Streamlit & Plotly) con enriquecimiento Cyber Threat Intelligence (GeoIP) y generación automática de reglas de cortafuegos (`iptables` / `netsh`).
-        - Validación experimental en banco de pruebas LAN físico aislado (Kali Linux vs Metasploitable 2) con generador automatizado de informes forenses de incidentes (HTML5/PDF).
+        - Proyecto en pareja: auditoría del código fuente, del pipeline de datos y de la seguridad de contenedores (FastAPI, React/Nginx, PostgreSQL 16, Airflow 2.10.5) en un lab Docker Compose aislado, siguiendo OWASP WSTG, Top 10 (2025) y ASVS.
+        - Análisis y triaje de 52 archivos / 4 213 líneas de Python (Semgrep, Bandit), escaneo de 30 commits en busca de secretos (Gitleaks: sin fugas), Trivy (sin vulnerabilidades npm) y Pytest (91 pruebas superadas).
+        - Hallazgo de un token de restablecimiento de contraseña filtrado en logs (High), de eval() en reglas de contrato de datos (Medium), de contenedores ejecutados como root, de credenciales de BDD por defecto codificadas y de dependencias de GitHub Actions y Airflow sin fijar versión.
+        - Redacción en pareja de un informe de pentest de 24 páginas con un plan de remediación priorizado.
 
-    - name: SNORT IDS/IPS
-      date: "Abril 2026"
-      links:
-        - label: "VER PRESENTACIÓN"
-          url: "/assets/Snort_Presentation.pptx"
-          icon: "fa-solid fa-file-powerpoint"
-        - label: "VER INFORME TP"
-          url: "/assets/Snort_TP.pdf"
-          icon: "fa-solid fa-file-lines"
-      techstack:
-        icon: "fa-solid fa-shield-halved"
-        name: "Redes / Seguridad"
-      skills: "IDS/IPS · Detección de Intrusiones · Detección basada en Reglas"
-      description: |-
-        - Realización de 3 laboratorios progresivos que cubren la instalación de Snort 3, la redacción de reglas personalizadas y la implementación de un IPS activo.
-        - Redacción de 8 reglas personalizadas dirigidas a inundaciones ICMP, fuerza bruta SSH, escaneos Nmap, Telnet e inyecciones SQL HTTP.
-        - Simulación de 6 escenarios de ataques reales y validación de la detección en tiempo real a través de registros de alertas y Wireshark.
-
-    - name: Labs CTF & Flags Ocultos
-      date: "2026 - Presente"
-      link: "https://github.com/Medreda-q/CTF_Labs"
-      techstack:
-        icon: "fa-solid fa-flag"
-        name: "Ciberseguridad / CTF"
-      description: |-
-        - Diseño de 2 desafíos CTF personalizados que cubren explotación web e ingeniería inversa.
-        - Proyecto en curso con más desafíos en desarrollo.
-
-    - name: Simulación de Ataque — Wazuh, pfSense & Suricata
-      date: "Mayo 2026"
+    - name: Wazuh SIEM — Detección multiagente & labs SOC
+      date: "Noviembre 2026"
       links:
         - label: "VER PRESENTACIÓN"
           url: "/assets/Wazuh_Presentation.pptx"
@@ -134,12 +196,126 @@ sections:
           icon: "fa-solid fa-shield-virus"
       techstack:
         icon: "fa-solid fa-shield-virus"
-        name: "Seguridad / Simulación"
-      skills: "SIEM · NIDS · Detección de Amenazas · Evaluación de Vulnerabilidades"
+        name: "SIEM / SOC"
+      skills: "Wazuh 4.14.4 · Sysmon · FIM · Syscollector · journald · Suricata · pfSense · MITRE ATT&CK"
       description: |-
-        - Implementación de un SOC de código abierto completo que integra el SIEM Wazuh, el NIDS Suricata y el cortafuegos pfSense.
-        - Simulación de 7 categorías de ataques (reconocimiento, fuerza bruta, SQLi, reverse shell, escalada de privilegios, envenenamiento ARP, DoS) utilizando más de 12 herramientas.
-        - Validación de la detección a través de alertas de nivel 9-10 de Wazuh, firmas de Suricata y el módulo de integridad FIM.
+        - Implementación de un gestor Wazuh 4.14.4 con agentes Linux y Windows en una subred aislada: grupos, `agent.conf` centralizado, journald, Sysmon, FIM y Syscollector.
+        - Detección de fuerza bruta SSH (reglas 5710/5712) y redacción de una regla local de umbral (5 fallos/60 s, MITRE ATT&CK T1110).
+        - Construcción de un pipeline de alertas en Python que parsea, filtra falsos positivos y enriquece más de 1 000 alertas PDF de Wazuh, con informes CSV/JSON.
+        - En un lab SOC de 4 personas (marzo – mayo 2026) con Wazuh, Suricata (Emerging Threats) y pfSense en VMware, cobertura de más de 10 ataques desde Kali: Nmap, Nikto, Hydra (SSH, FTP, RDP), SQLMap sobre DVWA, hping3 y envenenamiento ARP (MITM).
+
+    - name: Graylog — Centralización de logs & detección de ataques
+      date: "Noviembre 2026"
+      techstack:
+        icon: "fa-solid fa-chart-line"
+        name: "SIEM / Análisis de Logs"
+      skills: "Graylog · OpenSearch · MongoDB · Filebeat · Winlogbeat · NXLog · Atomic Red Team · MITRE ATT&CK"
+      description: |-
+        - Implementación de Graylog (OpenSearch, MongoDB) y recogida de logs Linux/Windows mediante Sidecar (Filebeat, Winlogbeat).
+        - Cobertura de 10 ataques: Nmap, Hydra (SSH/RDP), inyección SQL, XSS, Gobuster, SYN flood, cuenta admin, sudo y PowerShell.
+        - Creación de alertas, flujos y paneles alineados con MITRE ATT&CK (T1110: 5 fallos/60 s) y ejecución de pruebas Atomic Red Team.
+        - Montaje de un lab multi-VM (Kali, Ubuntu, Windows, Graylog) con entradas Syslog UDP 1514 y GELF UDP 12201 (NXLog).
+        - Extracción de IP de atacantes (fuerza bruta SSH con Hydra) por regex y seguimiento de fallos de autenticación SMB de Windows (Event ID 4625) en paneles en directo.
+
+    - name: Auditoría de vulnerabilidades & emulación de adversario
+      date: "Noviembre 2026"
+      techstack:
+        icon: "fa-solid fa-bug"
+        name: "Gestión de Vulnerabilidades / Red Team"
+      skills: "Greenbone/OpenVAS · CVSS · Metasploit · MITRE Caldera · Nuclei · cron"
+      description: |-
+        - Escaneo de Metasploitable 2 con Greenbone/OpenVAS (CVSS) y explotación de vsftpd 2.3.4 con Metasploit (acceso root).
+        - Emulación de un adversario con MITRE Caldera: ejecución de una capacidad Nmap personalizada y posterior explotación de Apache Continuum.
+        - Automatización de escaneos Nuclei (plantillas YAML personalizadas) con cron, informes con marca de tiempo, registro y flock.
+
+    - name: Criptografía & endurecimiento HTTPS de un servidor web
+      date: "Noviembre 2026"
+      techstack:
+        icon: "fa-solid fa-lock"
+        name: "Criptografía / PKI"
+      skills: "OpenSSL (AES, RSA, SHA-256) · AD CS · Apache HTTPS/TLS · Let's Encrypt (DNS-01) · testssl.sh"
+      description: |-
+        - Aplicación de OpenSSL (AES simétrico, RSA, SHA-256, firmas) y montaje de una autoridad de certificación interna (AD CS, Windows Server).
+        - Protección de Apache con HTTPS usando certificados autofirmados, internos y de Let's Encrypt (DNS-01), y auditoría TLS con testssl.sh.
+        - Generación de CSR, endurecimiento TLS e implementación de Caesar, Vigenère, RSA y Diffie-Hellman en Python.
+
+    - name: NetScan — NIDS y Detección de Anomalías con Machine Learning
+      date: "Julio – Agosto 2026"
+      link: "https://github.com/Medreda-q/NetScan"
+      techstack:
+        icon: "fa-solid fa-brain"
+        name: "Machine Learning / NIDS"
+      skills: "Machine Learning no supervisado · Isolation Forest · NIDS · Análisis Forense PCAP · Escaneos Furtivos Nmap · SYN Flood / DDoS · Scapy · Streamlit · Threat Intelligence"
+      description: |-
+        - Desarrollo de un NIDS autónomo (Isolation Forest) que detecta escaneos sigilosos de Nmap y ataques SYN flood/DDoS sin firmas.
+        - Creación de un panel SOC (Streamlit, Plotly) con enriquecimiento GeoIP y reglas de cortafuegos automáticas (`iptables` / `netsh`).
+        - Desarrollado con Python, Scapy y Wireshark/TShark, y validado experimentalmente en una infraestructura de red real.
+
+    - name: SNORT IDS/IPS
+      date: "Marzo – Mayo 2026"
+      links:
+        - label: "VER PRESENTACIÓN"
+          url: "/assets/Snort_Presentation.pptx"
+          icon: "fa-solid fa-file-powerpoint"
+        - label: "VER INFORME TP"
+          url: "/assets/Snort_TP.pdf"
+          icon: "fa-solid fa-file-lines"
+      techstack:
+        icon: "fa-solid fa-shield-halved"
+        name: "Redes / Seguridad"
+      skills: "IDS/IPS · Detección de Intrusiones · Detección basada en Reglas · NFQ"
+      description: |-
+        - Realización de 3 laboratorios: modo IDS, reglas personalizadas (escaneos ICMP/SYN, fuerza bruta SSH) y bloqueo activo en modo IPS inline (NFQ).
+
+    - name: Lab de pentest en la nube — SSRF en AWS a exfiltración de S3
+      date: "2026"
+      techstack:
+        icon: "fa-solid fa-cloud"
+        name: "Seguridad en la Nube"
+      skills: "AWS EC2 · IMDSv2 · SSRF · S3 · aws-cli · Burp Suite · Nmap"
+      description: |-
+        - Prueba de un objetivo EC2 autorizado con Nmap y Burp Suite (Proxy, Repeater).
+        - Explotación de un SSRF para eludir IMDSv2, obtener credenciales IAM temporales y extraer datos de S3.
+
+    - name: Seguridad LLM — Demo & mitigación de inyección de prompt (StudyBot)
+      date: "2026"
+      techstack:
+        icon: "fa-solid fa-robot"
+        name: "Seguridad IA"
+      skills: "Inyección de Prompt · Seguridad LLM · Qwen 2.5 3B · LaTeX"
+      description: |-
+        - Demostración en directo (Qwen 2.5 3B), modos vulnerable y securizado, frente a inyecciones directas e indirectas mediante documentos subidos.
+        - Documentación de los controles de aislamiento del historial de sesión y redacción de una guía completa de demo en LaTeX.
+
+    - name: Misiones de auditoría de seguridad SI — AtlasFab & AtlasServices
+      date: "2026"
+      techstack:
+        icon: "fa-solid fa-clipboard-check"
+        name: "Auditoría SI / GRC"
+      skills: "ISO 27001 · COBIT · Nessus · Rejillas de auditoría & muestreo · Registro de evidencias · LaTeX (XeLaTeX)"
+      description: |-
+        - Gestión de la carta de misión y la gobernanza, el muestreo y la priorización, la validación de alertas de Nessus, el registro de evidencias, el registro de contradicciones, las repruebas de remediación, la rejilla de auditoría, los hallazgos y los planes de acción.
+        - Redacción de informes de auditoría de nivel ejecutivo en LaTeX (XeLaTeX).
+
+    - name: Labs de seguridad prácticos adicionales
+      date: "2025 – 2026"
+      techstack:
+        icon: "fa-solid fa-flask"
+        name: "Labs de Seguridad"
+      skills: "OWASP ZAP · Escalada de Privilegios · Active Directory · OpenSCAP · Snort NIDS · 2FA"
+      description: |-
+        - Práctica de OWASP ZAP, escalada de privilegios Linux/Windows, un lab de Active Directory (Kali y Windows) y auditoría de cumplimiento OpenSCAP.
+        - Práctica de Snort NIDS, análisis de clonación/suplantación de MAC, cortafuegos en Kali, implementación de 2FA, simulación DoS y concienciación sobre phishing.
+
+    - name: Labs CTF & Flags Ocultos
+      date: "2026 - Presente"
+      link: "https://github.com/Medreda-q/CTF_Labs"
+      techstack:
+        icon: "fa-solid fa-flag"
+        name: "Ciberseguridad / CTF"
+      description: |-
+        - Diseño de 2 desafíos CTF personalizados que cubren explotación web e ingeniería inversa.
+        - Proyecto en curso con más desafíos en desarrollo.
 
     - name: Portafolio & CV en Línea
       date: "2026 - Presente"
@@ -150,5 +326,3 @@ sections:
       skills: "HTML · CSS · JS · Hugo · Vercel · i18n · Responsive Design"
       description: >-
         Un sitio web portafolio personal construido con una estética de tema oscuro para mostrar mis proyectos. Incluye un CV en línea trilingüe (EN/FR/ES) integrado construido con Hugo.
-
-
